@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>解决问题的策略与技能 · 清华试讲过的一门课 · 3D 星空学习包</title>
+<meta name="description" content="把 1992 年在清华大学选修课上试讲过的《解决问题的策略与技能》放回夜空：逐章导读、原书摘录朗读、中英术语与互译练习、与今天的书进行星轨关联。">
+<style>
+/* ============ 星空学习包 · 设计系统 ============ */
+:root{
+  --bg0:#04060e; --bg1:#0a1026; --bg2:#101838;
+  --card:rgba(15,21,44,.78); --card2:rgba(20,27,54,.9);
+  --line:rgba(232,193,90,.28); --line2:rgba(255,255,255,.09);
+  --gold:#e8c15a; --gold2:#f7e2a8; --ink:#ece7d8; --dim:#9fa3b8; --dim2:#767b93;
+  --blue:#8fb0ff; --violet:#b49bff; --ok:#7fd8a4;
+  --read-hl:rgba(143,176,255,.14);
+  --serif:"Songti SC","Noto Serif SC","STSong","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:linear-gradient(180deg,var(--bg0) 0%,var(--bg1) 45%,var(--bg2) 100%);
+  color:var(--ink);font-family:var(--sans);line-height:1.85;font-size:16.5px;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(232,193,90,.35)}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:auto}
+#veil{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(1200px 700px at 70% -10%,rgba(143,176,255,.10),transparent 60%),
+             radial-gradient(900px 600px at 12% 110%,rgba(180,155,255,.07),transparent 60%)}
+main{position:relative;z-index:2}
+.sec{max-width:1080px;margin:0 auto;padding:76px 22px}
+.sec-head{margin-bottom:30px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+.kicker::before{content:"✦";font-size:12px}
+.sec-head h2{font-family:var(--serif);font-size:clamp(26px,4vw,38px);font-weight:700;letter-spacing:.06em;margin-top:10px}
+.sec-head .sub{color:var(--dim);margin-top:8px;max-width:760px}
+.gold{color:var(--gold)} .blue-t{color:var(--blue)}
+em.k{font-style:normal;color:var(--gold2);border-bottom:1px dashed rgba(232,193,90,.45)}
+
+/* ============ 顶部导航 ============ */
+#topnav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:4px;
+  padding:10px 16px;background:linear-gradient(180deg,rgba(5,8,18,.88),rgba(5,8,18,.55) 75%,transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#topnav .brand{font-family:var(--serif);color:var(--gold2);letter-spacing:.14em;font-size:15px;margin-right:14px;white-space:nowrap}
+#topnav .brand b{color:var(--gold)}
+#topnav a{color:var(--dim);text-decoration:none;font-size:13.5px;padding:6px 11px;border-radius:999px;white-space:nowrap;transition:.2s}
+#topnav a:hover{color:var(--gold2);background:rgba(232,193,90,.08)}
+#topnav .spacer{flex:1}
+@media (max-width:760px){ #topnav{overflow-x:auto;scrollbar-width:none} #topnav::-webkit-scrollbar{display:none} #topnav .brand{display:none} }
+
+/* ============ HERO · 3D 书封 ============ */
+#hero{min-height:100svh;display:flex;align-items:center;position:relative;padding:110px 22px 60px;max-width:1180px;margin:0 auto}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;width:100%}
+.hero-copy .year-chip{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);color:var(--gold2);
+  padding:6px 14px;border-radius:999px;font-size:13px;letter-spacing:.18em;background:rgba(232,193,90,.06)}
+.hero-copy h1{font-family:var(--serif);font-weight:900;font-size:clamp(34px,6vw,62px);letter-spacing:.08em;line-height:1.28;margin:22px 0 6px;
+  text-shadow:0 0 34px rgba(232,193,90,.22)}
+.hero-copy .authors{color:var(--dim);letter-spacing:.1em;font-size:15.5px}
+.hero-copy .lede{margin-top:22px;color:var(--ink);max-width:560px;font-size:17px}
+.hero-copy .lede b{color:var(--gold2);font-weight:600}
+.hero-cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;border:1px solid var(--line);
+  color:var(--gold2);text-decoration:none;font-size:14.5px;letter-spacing:.08em;cursor:pointer;background:rgba(232,193,90,.07);transition:.2s;user-select:none}
+.btn:hover{background:rgba(232,193,90,.16);transform:translateY(-1px)}
+.btn.ghost{border-color:var(--line2);color:var(--dim);background:transparent}
+.btn.ghost:hover{color:var(--ink);border-color:rgba(255,255,255,.2)}
+.hero-facts{margin-top:34px;display:flex;gap:26px;flex-wrap:wrap;color:var(--dim);font-size:13px}
+.hero-facts b{display:block;color:var(--gold);font-size:15px;letter-spacing:.05em;margin-bottom:2px}
+/* 3D 书 */
+.book-scene{perspective:1400px;display:flex;justify-content:center;align-items:center;min-height:440px;touch-action:none;cursor:grab}
+.book-scene:active{cursor:grabbing}
+.book{position:relative;width:min(258px,58vw);aspect-ratio:258/360;transform-style:preserve-3d;
+  transform:rotateX(9deg) rotateY(-30deg);will-change:transform}
+.bface{position:absolute;inset:0;border-radius:4px 10px 10px 4px;backface-visibility:hidden}
+.b-cover{transform:translateZ(15px);background-size:cover;background-position:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(232,193,90,.25),inset 0 0 40px rgba(0,0,0,.25)}
+.b-cover::after{content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,transparent 22%,transparent 78%,rgba(0,0,0,.28) 100%)}
+.b-back{transform:rotateY(180deg) translateZ(15px);background:linear-gradient(210deg,#20263f,#12172c);
+  border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:var(--dim2);
+  font-size:12px;letter-spacing:.3em;writing-mode:vertical-rl}
+.b-spine{width:30px;left:-15px;top:2px;bottom:2px;transform:rotateY(-90deg) translateZ(14.5px);
+  background:linear-gradient(180deg,#2a3358,#171d38);border:1px solid rgba(255,255,255,.07);
+  display:flex;align-items:center;justify-content:center}
+.b-spine span{writing-mode:vertical-rl;letter-spacing:.42em;color:var(--gold2);font-family:var(--serif);font-size:14px}
+.b-pages{width:28px;right:-13px;top:3px;bottom:3px;transform:rotateY(90deg) translateZ(13px);
+  background:repeating-linear-gradient(90deg,#efe8d2 0 1.6px,#d9d2ba 1.6px 2.4px);border-radius:2px}
+.b-edge-top{height:28px;left:1px;right:1px;top:-13px;transform:rotateX(90deg) translateZ(13px);
+  background:repeating-linear-gradient(0deg,#efe8d2 0 1.6px,#d9d2ba 1.6px 2.4px)}
+.book-hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:var(--dim2);font-size:12.5px;letter-spacing:.2em}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:20px}
+  .book-scene{min-height:360px;order:-1}
+}
+
+/* ============ 卡片与章节 ============ */
+.card{background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:30px 30px 26px;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* 星图 */
+#starmap-wrap{position:relative}
+#starmap{display:block;width:100%;height:560px;border-radius:20px;cursor:pointer;
+  background:radial-gradient(1000px 500px at 50% 120%,rgba(20,28,64,.5),transparent 70%)}
+.map-tip{position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-116%);transition:opacity .15s;
+  background:rgba(8,12,26,.94);border:1px solid var(--line);border-radius:12px;padding:10px 14px;max-width:280px;font-size:13px;color:var(--ink);z-index:5}
+.map-tip b{color:var(--gold2);font-family:var(--serif)}
+.map-tip .m{color:var(--dim);font-size:12px;margin-top:3px}
+
+/* 时间线 */
+.tl{display:flex;gap:0;overflow-x:auto;padding:34px 6px 22px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.tl::-webkit-scrollbar{height:6px}.tl::-webkit-scrollbar-thumb{background:rgba(232,193,90,.3);border-radius:3px}
+.tl-item{scroll-snap-align:center;min-width:200px;flex:1;position:relative;padding:0 14px}
+.tl-item::before{content:"";position:absolute;top:9px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(232,193,90,.5),rgba(232,193,90,.5),transparent)}
+.tl-dot{width:15px;height:15px;border-radius:50%;border:2px solid var(--gold);background:var(--bg1);position:relative;margin-bottom:14px}
+.tl-item::after{content:"";position:absolute;top:-26px;left:24px;width:1px;height:24px;background:rgba(232,193,90,.4)}
+.tl-item .y{font-family:var(--serif);color:var(--gold);font-size:17px;letter-spacing:.06em}
+.tl-item .t{font-size:14px;color:var(--ink);margin-top:2px}
+.tl-item .d{font-size:12.5px;color:var(--dim);margin-top:4px;line-height:1.6}
+.tl-item.hi .tl-dot{background:var(--gold);box-shadow:0 0 18px rgba(232,193,90,.8)}
+.tl-item.hi{min-width:236px}
+.tl-item.hi .t{color:var(--gold2);font-weight:600}
+
+/* 章节卡 */
+.chap{margin:34px 0;scroll-margin-top:76px}
+.chap-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.chap-no{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:52px;border-radius:50%;
+  border:1px solid var(--line);color:var(--gold);font-family:var(--serif);font-size:20px;position:relative;background:radial-gradient(circle at 35% 30%,rgba(232,193,90,.18),transparent 60%)}
+.chap-no::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px dashed rgba(232,193,90,.2)}
+.chap-head h3{font-family:var(--serif);font-size:clamp(22px,3vw,30px);letter-spacing:.06em;font-weight:700}
+.pages-pill{font-size:12px;color:var(--dim);border:1px solid var(--line2);padding:3px 10px;border-radius:999px;letter-spacing:.1em}
+.chap .intro{margin-top:16px;color:var(--ink)}
+.chap .intro p+p{margin-top:10px}
+.chap h4{font-size:13.5px;letter-spacing:.3em;color:var(--gold);margin:28px 0 12px;font-weight:600;display:flex;align-items:center;gap:10px}
+.chap h4::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(232,193,90,.35),transparent)}
+
+/* 摘录 · 朗读 */
+.excerpt{border-left:2px solid rgba(232,193,90,.5);background:rgba(255,255,255,.025);border-radius:0 14px 14px 0;
+  padding:16px 18px 12px;margin:12px 0}
+.excerpt .src{font-size:12px;color:var(--dim2);letter-spacing:.12em;margin-bottom:8px}
+.para{position:relative;padding:7px 10px 7px 52px;border-radius:10px;cursor:pointer;transition:background .2s;line-height:2}
+.para:hover{background:rgba(255,255,255,.04)}
+.para .pn{position:absolute;left:8px;top:9px;min-width:34px;height:22px;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:7px;background:rgba(232,193,90,.13);color:var(--gold);font-size:11px;letter-spacing:.08em;font-weight:600}
+.para.reading{background:var(--read-hl)}
+.para.reading .pn{background:rgba(232,193,90,.3);color:var(--gold2)}
+.tts-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line2)}
+.tts-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(232,193,90,.07);color:var(--gold2);font-size:13px;cursor:pointer;transition:.2s;letter-spacing:.06em}
+.tts-btn:hover{background:rgba(232,193,90,.16)}
+.tts-btn.stop{border-color:rgba(255,120,120,.35);color:#ffb0a8;background:rgba(255,120,120,.06)}
+.tts-prog{flex:1;min-width:180px}
+.tts-prog .txt{font-size:12px;color:var(--dim);margin-bottom:4px;letter-spacing:.06em}
+.tts-prog .rail{height:4px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+.tts-prog .fill{height:100%;width:0%;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .35s ease}
+
+/* 练习折叠 */
+details.drill{border:1px solid var(--line2);border-radius:14px;padding:0;margin:10px 0;overflow:hidden;background:rgba(255,255,255,.02)}
+details.drill summary{cursor:pointer;list-style:none;padding:13px 18px;font-size:14.5px;color:var(--gold2);display:flex;gap:10px;align-items:center}
+details.drill summary::-webkit-details-marker{display:none}
+details.drill summary::before{content:"✦";font-size:11px;color:var(--gold)}
+details.drill .body{padding:2px 20px 16px;color:var(--ink);font-size:15px}
+
+/* 术语速记 · BDT 互译练习 */
+.terms{display:flex;flex-wrap:wrap;gap:8px}
+.term{display:inline-flex;align-items:baseline;gap:7px;padding:5px 13px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(143,176,255,.32);background:rgba(143,176,255,.06);color:#cfe0ff;font-size:13px;transition:.2s;font-family:var(--sans)}
+.term i{font-style:normal;color:var(--dim);font-size:12px}
+.term:hover{background:rgba(143,176,255,.14);transform:translateY(-1px)}
+.term.speaking{border-color:var(--gold);color:var(--gold2)}
+.en-src{font-family:Georgia,"Times New Roman",serif;font-size:15px;color:#dfe6ff;line-height:1.9;margin-bottom:8px}
+.drill .steps{margin-top:10px;font-size:13.5px;color:var(--dim);line-height:2}
+.drill .steps b{color:var(--gold2);font-weight:600}
+
+/* 星轨 · 现在的书 */
+.track{margin-top:6px}
+.track .row{display:flex;gap:14px;padding:13px 4px;border-bottom:1px dashed var(--line2);align-items:flex-start}
+.track .row:last-child{border-bottom:none}
+.track .node{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(180,155,255,.4);display:flex;align-items:center;justify-content:center;
+  color:var(--violet);font-size:14px;background:radial-gradient(circle at 35% 30%,rgba(180,155,255,.16),transparent 70%);margin-top:3px}
+.track .who{font-size:14.5px;color:var(--ink)}
+.track .who b{color:var(--blue);font-weight:600}
+.track .why{font-size:13.5px;color:var(--dim);margin-top:3px;line-height:1.75}
+.track .why b{color:var(--gold2);font-weight:500}
+
+/* 同传页 */
+.tongchuan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:8px}
+.tc-cell{border:1px solid var(--line2);border-radius:16px;padding:20px;background:rgba(255,255,255,.025)}
+.tc-cell .tag{font-size:12px;color:var(--violet);letter-spacing:.22em;margin-bottom:8px}
+.tc-cell .pair{font-family:var(--serif);font-size:17px;color:var(--gold2);margin-bottom:8px}
+.tc-cell p{font-size:13.8px;color:var(--dim);line-height:1.8}
+
+/* 读法 */
+.howto{counter-reset:step}
+.howto .step{display:flex;gap:18px;padding:16px 0;border-bottom:1px dashed var(--line2)}
+.howto .step:last-child{border:none}
+.howto .n{counter-increment:step;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif)}
+.howto .n::before{content:counter(step,cjk-ideographic)}
+.howto h5{font-size:16px;color:var(--gold2);margin-bottom:4px;font-weight:600}
+.howto p{font-size:14.5px;color:var(--dim)}
+
+/* 页脚 */
+footer{border-top:1px solid var(--line2);margin-top:60px;padding:40px 22px 60px;text-align:center;color:var(--dim2);font-size:12.8px;line-height:2}
+footer .fam{font-family:var(--serif);color:var(--dim);letter-spacing:.2em;font-size:14px}
+
+/* 悬浮朗读设置 */
+#voicefab{position:fixed;right:18px;bottom:18px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(10,14,30,.9);color:var(--gold);font-size:19px;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:.2s}
+#voicefab:hover{transform:translateY(-2px)}
+#voicepanel{position:fixed;right:18px;bottom:130px;z-index:60;width:min(300px,86vw);background:rgba(9,13,28,.97);border:1px solid var(--line);
+  border-radius:16px;padding:16px;display:none;box-shadow:0 16px 50px rgba(0,0,0,.6)}
+#voicepanel.open{display:block}
+#voicepanel h6{font-size:12px;letter-spacing:.26em;color:var(--gold);margin-bottom:10px;font-weight:600}
+#voicepanel select{width:100%;background:#101632;color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:13px;margin-bottom:10px}
+#voicepanel .vp-row{display:flex;gap:8px;align-items:center}
+#voicepanel .vp-row select{flex:1;margin:0}
+#voicepanel .hint{font-size:11.5px;color:var(--dim2);margin-top:8px;line-height:1.7}
+
+#xpChip{font-size:12px;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:0 8px;white-space:nowrap;background:rgba(232,193,90,.06);font-variant-numeric:tabular-nums}
+#xpChip.done{color:#9ff0bd;border-color:rgba(127,216,164,.5)}
+/* 星航卡 */
+#cabinfab{position:fixed;right:24px;bottom:74px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(10,14,30,.9);color:var(--gold);font-size:18px;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:.2s}
+#cabinfab:hover{transform:translateY(-2px)}
+#cabin{position:fixed;right:18px;bottom:130px;z-index:60;width:min(320px,88vw);background:rgba(9,13,28,.97);border:1px solid var(--line);
+  border-radius:16px;padding:16px;display:none;box-shadow:0 16px 50px rgba(0,0,0,.6)}
+#cabin.open{display:block}
+#cabin h6{font-size:12px;letter-spacing:.26em;color:var(--gold);margin-bottom:10px;font-weight:600}
+#cabin .cabin-row{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink);padding:5px 0;border-bottom:1px dashed var(--line2)}
+#cabin .cabin-row:last-of-type{border:none}
+#cabin .cabin-row .nm{width:74px;flex:none;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cabin .cabin-row .dots{letter-spacing:.22em;color:var(--gold);font-size:15px;line-height:1}
+#cabin .cabin-row .dots .off{color:rgba(255,255,255,.16)}
+#cabin .cabin-row .n{margin-left:auto;color:var(--dim2);font-size:12px;font-variant-numeric:tabular-nums}
+#cabin .cabin-actions{display:flex;gap:8px;margin-top:12px}
+#cabin .hint{font-size:11.5px;color:var(--dim2);margin-top:10px;line-height:1.7}
+#cabin .cabin-total{font-size:13px;color:var(--gold2);margin-bottom:8px}
+.pill-prog{font-size:12px;color:var(--dim);border:1px solid var(--line2);padding:3px 10px;border-radius:999px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.pill-prog.lit{color:var(--ok);border-color:rgba(127,216,164,.45);background:rgba(127,216,164,.06)}
+
+/* 星之试炼 */
+.trial-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px}
+.trial-cta .btn{cursor:pointer}
+.trial-cta .btn.done{color:var(--ok);border-color:rgba(127,216,164,.5);background:rgba(127,216,164,.06)}
+.trial-note{font-size:12.5px;color:var(--dim2);letter-spacing:.08em}
+#trial{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(3,5,14,.84);backdrop-filter:blur(5px);padding:20px}
+#trial.open{display:flex}
+.trial-card{width:min(640px,94vw);max-height:88vh;overflow:auto;background:linear-gradient(180deg,#0d1330,#0a0f26);border:1px solid var(--line);border-radius:20px;padding:22px 24px 26px;box-shadow:0 30px 90px rgba(0,0,0,.7)}
+.trial-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.trial-head span{font-family:var(--serif);color:var(--gold2);letter-spacing:.1em;font-size:17px}
+#trialClose{background:none;border:1px solid var(--line2);color:var(--dim);width:32px;height:32px;border-radius:50%;cursor:pointer;flex:none}
+#trialClose:hover{color:var(--ink)}
+.trial-prog{font-size:12px;color:var(--dim2);letter-spacing:.2em;margin-bottom:10px}
+.trial-q{font-size:19px;line-height:1.7;color:var(--ink);margin-bottom:18px}
+.trial-q:not(.cn){font-family:Georgia,"Times New Roman",serif;color:#dfe6ff}
+.trial-opts .opt{display:block;width:100%;text-align:left;padding:13px 16px;margin-bottom:10px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--ink);font-size:15.5px;cursor:pointer;transition:.15s;font-family:var(--sans)}
+.trial-opts .opt:hover:not(:disabled){border-color:var(--gold);background:rgba(232,193,90,.06)}
+.trial-opts .opt:disabled{cursor:default;opacity:.75}
+.trial-opts .opt.ok{border-color:var(--ok);background:rgba(127,216,164,.12);color:#c9f2d9;opacity:1}
+.trial-opts .opt.bad{border-color:rgba(255,120,120,.6);background:rgba(255,120,120,.08);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.trial-exp{border-left:3px solid var(--gold);background:rgba(232,193,90,.06);padding:12px 14px;border-radius:0 10px 10px 0;font-size:14px;color:var(--ink);line-height:1.9;margin:6px 0 16px}
+.trial-sum{text-align:center;padding:8px 0}
+.trial-sum .big{font-family:var(--serif);font-size:22px;color:var(--gold2);margin-bottom:8px}
+.trial-sum .tk{border:1px dashed var(--line);border-radius:12px;padding:14px;margin:16px 0;font-size:14.5px;color:var(--ink);line-height:1.9;text-align:left}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-bottom:16px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mchip{padding:11px 12px;border-radius:10px;border:1px solid rgba(143,176,255,.3);background:rgba(143,176,255,.05);color:#cfe0ff;font-size:13.5px;cursor:pointer;transition:.15s;text-align:left;font-family:var(--sans)}
+.mchip:hover:not(.done){border-color:var(--gold)}
+.mchip.sel{border-color:var(--gold);background:rgba(232,193,90,.1)}
+.mchip.done{border-color:rgba(127,216,164,.5);background:rgba(127,216,164,.08);color:#9ff0bd;cursor:default;opacity:.85}
+.mchip.bad{animation:shake .3s;border-color:rgba(255,120,120,.6)}
+.match-hint{font-size:12.5px;color:var(--dim2);margin-bottom:12px}
+
+/* Toast */
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);z-index:80;opacity:0;transition:.3s;
+  background:rgba(10,14,30,.95);border:1px solid var(--line);color:var(--gold2);padding:10px 20px;border-radius:999px;font-size:13.5px;pointer-events:none;max-width:86vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+
+@media (max-width:640px){
+  body{font-size:15.5px}
+  .sec{padding:56px 16px}
+  .card{padding:22px 18px 20px;border-radius:16px}
+  #starmap{height:640px}
+  .para{padding-left:46px}
+  .para .pn{left:5px;min-width:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+
+<nav id="topnav">
+  <span class="brand">策略与技能<b>·1992</b></span>
+  <div class="spacer"></div>
+  <span id="xpChip" title="星航进度">✦ 0 星尘 · 0/8 星</span>
+  <a href="#hero">星空</a><a href="#starmap-sec">星图</a><a href="#timeline-sec">谱系</a><a href="#chapters-sec">章节导读</a><a href="#tc-sec">同传视角</a><a href="#howto-sec">读法</a>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="year-chip">1 9 9 2 · 科学普及出版社</span>
+        <h1>解决问题的<br>策略与技能</h1>
+        <div class="authors">江丕权 · 李越 · 戴国强 编著 ／ 张维 作序</div>
+        <p class="lede">三十多年前，清华大学的一门选修课把「怎样解决问题」变成了一门正经学问。这本书，就是那门课留下的讲义——曾经印了 <b>5000 册</b>，如今在旧书市场一册难求。我们把它放回夜空，做成一片<b>可以航行的星图</b>：六章导读、原书金句（可朗读）、中英术语与英汉互译练习、以及每一条思想在今天的书里长成的样子。</p>
+        <div class="hero-cta">
+          <a class="btn" href="#starmap-sec">✦ 进入星图</a>
+          <a class="btn ghost" href="#chapters-sec">直接看章节导读</a>
+        </div>
+        <div class="hero-facts">
+          <div><b>1992.6</b>第 1 版 · 印数 1–5000</div>
+          <div><b>ISBN 7-110-02054</b> · 定价 5.60 元</div>
+          <div><b>清华试讲过</b>研究生 · 本科生 · 助教进修班</div>
+        </div>
+      </div>
+      <div class="book-scene" id="bookScene" aria-label="可拖拽旋转的 3D 书封">
+        <div class="book" id="book3d">
+          <div class="bface b-cover" id="bookCover"></div>
+          <div class="bface b-back">解决问题的策略与技能</div>
+          <div class="bface b-spine"><span>解决问题的策略与技能 · 1992</span></div>
+          <div class="bface b-pages"></div>
+          <div class="bface b-edge-top"></div>
+        </div>
+        <div class="book-hint">拖 动 旋 转 · 松 手 回 弹</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 星图 -->
+  <section class="sec" id="starmap-sec">
+    <div class="sec-head reveal">
+      <span class="kicker">全书星图</span>
+      <h2>八颗星，一门课的骨架</h2>
+      <p class="sub">一颗主星 = 一章。主星旁环绕的紫色小星，是这条思想在今天的书里留下的轨迹——<b class="gold">点击任何一颗星</b>，跃迁到它的导读。</p>
+    </div>
+    <div id="starmap-wrap" class="reveal">
+      <canvas id="starmap"></canvas>
+      <div class="map-tip" id="mapTip"></div>
+    </div>
+  </section>
+
+  <!-- 谱系时间线 -->
+  <section class="sec" id="timeline-sec">
+    <div class="sec-head reveal">
+      <span class="kicker">思想谱系</span>
+      <h2>1992 年，这颗星亮在什么位置</h2>
+      <p class="sub">「怎样解决问题」不是新话题。从杜威到波利亚再到认知科学，这本书站在一条八十年的谱系上——也正好站在它即将被今天的畅销书重新发现的前夜。（左右滑动）</p>
+    </div>
+    <div class="card reveal" style="padding:8px 10px 0">
+      <div class="tl" id="tl"></div>
+    </div>
+  </section>
+
+  <!-- 章节导读（JS 渲染） -->
+  <section class="sec" id="chapters-sec">
+    <div class="sec-head reveal">
+      <span class="kicker">章节导读</span>
+      <h2>六章 · 逐章星轨</h2>
+      <p class="sub">每章三件东西：写了什么（导读）、原书怎么说的（金句摘录，点段落即可朗读）、以及这条思想<b class="gold">到了今天的哪本书里</b>（星轨）。<br><span style="color:var(--dim2);font-size:13px">提示：微信等内置浏览器可能不支持朗读，建议用系统浏览器（Chrome / Edge / Safari）打开本页。</span></p>
+    </div>
+    <div id="chapters"></div>
+  </section>
+
+  <!-- 同传视角 -->
+  <section class="sec" id="tc-sec">
+    <div class="sec-head reveal">
+      <span class="kicker">同传视角</span>
+      <h2>同传人为什么要读一本 1992 年的旧教材</h2>
+      <p class="sub">同声传译本质上是一场「在时间压力下的问题解决」：听辨、记忆、译语产出同时在争夺同一份有限的认知资源。这本书讲的，恰好就是<b class="gold">认知资源怎么分配、策略怎么设计、知识怎么组织</b>——和同传训练里的那些认知模型几乎同时，而思路惊人地相通。</p>
+    </div>
+    <div class="card reveal" id="tcCard"></div>
+  </section>
+
+  <!-- 读法 -->
+  <section class="sec" id="howto-sec">
+    <div class="sec-head reveal">
+      <span class="kicker">学习包读法</span>
+      <h2>三遍读法，把旧书读成新方法</h2>
+    </div>
+    <div class="card reveal howto" id="howtoCard"></div>
+  </section>
+
+  <footer>
+    <div class="fam">解决问题的策略与技能 · 星空学习包</div>
+    <p>原书：江丕权、李越、戴国强 编著《解决问题的策略与技能》，科学普及出版社 1992 年 6 月第 1 版（ISBN 7-110-02054），印数 1–5000 册。<br>
+    本页为读书导读与学习笔记：引用原书少量段落用于评介与教学，版权归原作者与出版机构所有；导读书评与星轨关联为原创内容。<br>
+    <b class="gold">本页免费分享，仅供学习交流，请勿用于商业用途；原书 PDF 与全文不随本页分发。</b></p>
+    <p style="margin-top:14px">✦ 想有人陪你把这本书读完？同传老师带读：每天一章，中英术语 + 互译练习，逐条批改。<br>小红书搜 <b class="gold">「同传陪你星星点点读书」</b></p>
+  </footer>
+</main>
+
+<button id="voicefab" title="朗读设置" aria-label="朗读设置">♪</button>
+<div id="voicepanel">
+  <h6>朗读设置</h6>
+  <select id="voiceSel"></select>
+  <div class="vp-row">
+    <select id="rateSel">
+      <option value="0.85">0.85× 慢</option>
+      <option value="0.95" selected>0.95×（推荐）</option>
+      <option value="1.05">1.05× 快</option>
+      <option value="1.15">1.15× 更快</option>
+    </select>
+  </div>
+  <div class="hint">建议选带 ✨ 的增强音色（如 Tingting 增强）。若点击朗读后无声，本页会自动改用系统默认音色重试；仍无声请换 Chrome / Edge。微信等内置浏览器可能不支持语音合成，建议用系统浏览器打开本页。</div>
+</div>
+<button id="cabinfab" title="星航卡 · 我的进度" aria-label="星航卡">✦</button>
+<div id="cabin">
+  <h6>星航卡 · 我的进度</h6>
+  <div id="cabinRows"></div>
+  <div class="cabin-actions">
+    <button class="tts-btn" id="copyCard">📋 复制打卡报文</button>
+    <button class="tts-btn stop" id="resetProg">⟳ 重置</button>
+  </div>
+  <div class="hint">点亮条件：到访本章 · 听完一段摘录 · 点听术语 · 看到星轨。打卡报文贴到学生站每日打卡或班级群即完成打卡；换设备或清理缓存后进度会丢，报文就是你的备份。</div>
+</div>
+<div id="trial" role="dialog" aria-modal="true">
+  <div class="trial-card">
+    <div class="trial-head"><span id="trialTitle"></span><button id="trialClose" aria-label="关闭">✕</button></div>
+    <div id="trialBody"></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const COVER = "data:image/jpeg;base64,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";
+const CHAPTERS = [
+{
+  id:"xu-qi", star:"缘起", no:"序", title:"一颗星的来历", pages:"序 · 后记",
+  lead:"1990 年元月写定于清华园，1992 年 6 月印成铅字，只印了 5000 册。",
+  terms:[["lecture notes","讲义"],["university-wide elective","全校性选修课"],["teaching experiment","教学试验"],["interdisciplinary","交叉学科"]],
+  intro:[
+    "作序的张维先生是清华大学的老副校长、工程力学家。他在序言里说得很直白：加强培养学生分析问题和解决问题的能力，一直是教育界的愿望，但真正从事这方面研究和开拓工作的人并不多。序里也交代了这本书的身份——它「作为选修课在清华大学研究生、本科生及助教进修班试讲过，效果较好」：是清华试讲过的一门课，而不是一枚官方徽章。这本书，就是那门课留下的讲义。",
+    "它的前身是一部清华讲义，原本有十章；编著者在清华本科生与研究生中把这门课作为全校性选修课试讲了三次，才压缩改写成眼前的六章。它不是名著，也不流行——正因为这样，它更像一颗被云层挡住的星：亮过，只是很少有人抬头。"
+  ],
+  excerpts:[
+    { src:"原书后记 · 第 301 页", paras:[
+      "本书是在我校讲义「解决问题的策略与技能」的基础上修改而成的。讲义原为十章……讲义是在我校试开这门课的基础上编写的。讲义印出后，又由编著者在我校本科生及研究生中开设全校性选修课试用了三次，在教学试验及研究的基础上，进行了较大的修改而成本书。",
+      "由于本书内容属交叉学科范畴，没有什么现成的经验可以借鉴，国内外也缺乏正式出版的这方面的专著或教材……诚恳地希望读者提出宝贵意见。——一九九〇年元月，于清华园"
+    ]}
+  ],
+  drills:[],
+  modern:[],
+  note:"这颗星是星图的原点，不设伴星——它只负责回答一个问题：这本书从哪里来。"
+},
+{
+  id:"xu-lun", star:"绪论", no:"绪", title:"什么叫「问题」", pages:"原书第 1–5 页",
+  lead:"问题是一种矛盾、一个情境——一个你没有直接明显的方法、想法或途径可遵循的情境。",
+  terms:[["problem solving","问题解决"],["problem situation","问题情境"],["constraint","约束（条件）"],["criterion","准则"],["real-world problem","现实问题"]],
+  intro:[
+    "全书的地基在绪论里：问题是什么、解决问题是什么、解决问题的能力由哪些成分组成。作者给出的定义朴素而锋利——「问题」不是习题。习题有套路可循，问题没有；同一个情境，对某人是问题，对另一个人不是；过去是问题的，现在可能已经不是了。这种「相对性」是全书反复回望的锚点。",
+    "他们还把问题分成「书本问题」与「现实问题」：前者信息充分、答案唯一；后者信息不足且互相矛盾，只有更好没有最好。最后给出解决问题的组成成分：策略、思维技能、必要条件（知识）、问题类型与评价、态度（情感与意志）。这五样东西，撑起了后面六章。"
+  ],
+  excerpts:[
+    { src:"原书绪论 · 第 1 页", paras:[
+      "我们认为问题是一种矛盾、一个情境，一个你没有直接明显的方法、想法或途径可遵循的情境。……需要说明的是问题有相对性，可能因人因时甚至因地而异，对某人是问题，对另一个人可能就不是问题，对同一人而言，过去是问题的，现在可能就不成为问题了。"
+    ]},
+    { src:"原书绪论 · 第 2 页", paras:[
+      "书本问题的特点是问题的叙述给出所有需要的信息，它必能得出正确的解，并且答案往往是唯一的，没有其他正确的答案。而现实问题的特点恰恰相反，问题中所含信息并非充分必要，且有许多信息是相互矛盾的，它有范围广泛的解，在所给的约束条件下，可以有比较好和最好的解，但没有唯一正确的解，解的好坏决定于条件约束。"
+    ]}
+  ],
+  drills:[],
+  modern:[
+    { t:"怎样解题", who:"G. 波利亚", year:1945, why:"本书第二章直接继承「怎样解题表」——绪论里所有问题意识，都能在这张表里找到源头。" },
+    { t:"你的灯亮着吗？", who:"高斯 & 温伯格", year:1982, why:"把「问题是什么」写成了一本小说式的小书；与绪论的「问题相对性」互为注脚。" },
+    { t:"思考，快与慢", who:"丹尼尔·卡尼曼", year:2011, why:"「解决问题的组成成分」里那点有限认知资源的直觉，在卡尼曼手里长成了系统一与系统二。" }
+  ]
+},
+{
+  id:"ch1", star:"了解自己", no:"一", title:"先看清自己这台机器", pages:"原书第 6–61 页",
+  lead:"解决问题之前，先观察自己的思维：记忆怎么工作，定势怎么骗你。",
+  terms:[["metacognition","元认知"],["short-term memory","短时记忆"],["chunking","组块"],["mental set","思维定势"],["elaborative rehearsal","精心复述"]],
+  intro:[
+    "第一章做的是「元认知」：把思维的镜头掉转向自己。书中用三套记忆系统（感觉记忆—短时记忆—长时记忆）讲清一个事实：短时记忆只有 7±2 个项目的容量，却是一切信息的必经之路——进长时记忆要过它，从长时记忆取东西也要过它。",
+    "于是「复述」分成了两种：机械复述是被动地重复，精心复述是主动地把信息组织、分类、编码，与已有记忆挂钩，重新组成新的组块（Rechunk）。这一区分，是全书第一处高光。同章还逐条拆解了「解决问题的误解清单」——十五种人们对自己思维最常见的错觉。"
+  ],
+  excerpts:[
+    { src:"原书第一章 · 第 41–42 页", paras:[
+      "短时记忆的容量，一般认为是 7±2 个项目，而且记忆时间较短。与长时记忆的容量和时间相比，显得微乎其微。然而任何进入长时记忆的信息，都必然要经过短时记忆，任何从长时记忆中提取的信息，也都先提至短时记忆中。短时记忆好比是计算机中的缓冲寄存器，进入缓冲寄存器中的信息来得过速过猛，导致溢出（遗忘），它必须在其处理信息能力时限内迅速加工，进入内存或外存。",
+      "机械复述是十分被动消极的办法，它使信息转入长时记忆很难有所作为。而控制、思考和对学习材料作进一步的加工，是我们实现传递的良策。经过控制的精心复述，是一种积极的、主动的活动，它将短时记忆中的信息组织起来，进行分类编码或将其与已有的记忆贮存联系起来，形成一个新的信息组块。"
+    ]},
+    { src:"原书第一章 · 第 23 页 · 误解清单选段", paras:[
+      "许多人不正确地把「学习策略」和「学习怎样解决问题」等同了……也误认为当你解决问题时，按顺序地使用一切策略就可以完成解题任务了。……许多人不懂态度的重要性，误认为所有解决问题都是逻辑的，只凭个人的聪明就可以得到各种问题的解答。然而，焦虑和紧张可能妨碍我们成功。"
+    ]}
+  ],
+  drills:[],
+  modern:[
+    { t:"认知天性", who:"彼得·布朗 等", year:2014, why:"「机械复述十分被动消极」这句 1992 年的判断，在认知科学里长成了检索练习与间隔重复的整套方法。" },
+    { t:"为什么学生不喜欢上学？", who:"丹尼尔·威林厄姆", year:2009, why:"把书中「背景知识 + 记忆原理」写给课堂的版本；读完它，第一章会显得格外超前。" }
+  ]
+},
+{
+  id:"ch2", star:"策略", no:"二", title:"五步策略：全书的太阳", pages:"原书第 62–99 页",
+  lead:"波利亚四步 → 伍兹六步 → 本书五步。一条三十年的策略演化链，收束成一页纸。",
+  terms:[["strategy","策略"],["define the problem","弄清问题"],["explore","探索思考"],["heuristic search","启发式搜索"],["look back","回顾总结"]],
+  intro:[
+    "这是全书的核心。作者梳理出一条清晰的谱系：波利亚《怎样解题》给出四步（弄清问题—拟定计划—实现计划—回顾）；加拿大麦克马斯特大学的伍兹教授发现熟练解题者会在「弄清」与「计划」之间多做一步——在整体上探索各种途径，于是六步；本书再把「决定要做（I want to, and I can）」这一步从序列中取出，让它贯穿始终——因为决心与信心不是第一步，而是全程的底色。剩下的五步，就是全书推荐的通用策略。",
+    "第二章第四节的实例用的是纽厄尔与西蒙的经典密码算术题 DONALD+GERALD=ROBERT：盲目搜索要试 3×10⁶ 次，启发式搜索只要 6 个关键推理——策略的价值，被这道题演算得明明白白。"
+  ],
+  excerpts:[
+    { src:"原书第二章 · 表 2-1 · 第 67 页", paras:[
+      "一、弄清问题：弄懂问题的文字表述；识别输入、输出、已知因素及约束（限制）和准则。二、探索思考：真正理解问题的内容所在；回想过去的经验、已掌握的理论；提出假设，把问题理想化、概括、简化——「如果……将……」；建立「实际的目标」。三、拟定计划：选择解决问题的方法，拟出计划和步骤，调集有用的资料。四、实现计划：仔细、准确和经常检查我们工作的进程。五、回顾总结：校核结果的合理性，探索解决问题的技能还能推广到哪些其他类型的问题。"
+    ]},
+    { src:"原书第二章 · 第 68 页", paras:[
+      "实际上可以认为，在整个解决问题的过程中，回顾总结是历经艰辛到了收获的阶段，像农业播种、耕耘，辛辛苦苦干了一年，到了收获季节一样。假如丢掉了这一步，岂不是只种不收吗？如果认真回顾总结，正如同农业丰收一样，会得到具体的成果及心理上极大的满足。"
+    ]}
+  ],
+  drills:[
+    { t:"试一试 · 密码算术题（纽厄尔 & 西蒙）", body:"DONALD + GERALD = ROBERT，已知 D=5。每个字母代表一个 0–9 的数字。先别急着试——按五步策略走：弄清约束、探索哪一列限制最多、再逐列推进。原书统计：盲目搜索约需 3×10⁶ 次尝试，选择性搜索只需 6 个关键步骤。" }
+  ],
+  modern:[
+    { t:"怎样解题", who:"G. 波利亚", year:1945, why:"四步表是五步策略的祖父；对照读，你会看见「探索思考」这一步是怎么被补进来的。" },
+    { t:"Bulletproof Problem Solving", who:"康纳 & 麦克莱恩", year:2019, why:"麦肯锡系的七步法——五步策略在商业咨询里的重生，连「回顾」环节都还在。" },
+    { t:"源头星 · 伍兹六步策略", who:"D. R. 伍兹（麦克马斯特大学）", year:"15 年研究", why:"本书列于首位的参考文献。原书绪论载：伍兹小组修正波利亚四步而提出的六步策略，「是研究小组经过 15 年的研究，大量调查和实验、对比后提出的」，「探索思考」正是其中补入的一步。" }
+  ]
+},
+{
+  id:"ch3", star:"创造力", no:"三", title:"人人都有创造力，训练能放大它", pages:"原书第 100–139 页",
+  lead:"创造力是一种产生新思想的能力——「新」可以相对于全世界，也可以相对于你自己。",
+  terms:[["creativity","创造力"],["brainstorming","脑风暴"],["idea trigger","引发物"],["deferred judgment","延迟评判"],["mental block","思维障碍"]],
+  intro:[
+    "第三章先把创造力的定义拉到普通人够得着的高度：不必是古今中外都不曾有过的东西，只要「新」——相对于世界、相对于小团体、甚至相对于自我。从这个意义上说，每个人都具有创造力，而且可以通过有意义的训练显著改善。",
+    "然后是方法：脑风暴（奥斯本）与「引发物」——用清单、类比、随机刺激去撬动联想；再讲障碍：定势、评判过早、以及那句被无数人误会的话——「只要给我二十分钟练习脑风暴，我就会了不起了」。作者引用吉尔福特的研究：在 100 个好想法里，有 75 个出现在脑风暴的后半段——撑过前半段的平庸，才轮到奇思妙想出场。"
+  ],
+  excerpts:[
+    { src:"原书第三章 · 第 107 页", paras:[
+      "从这个意义上说，我们中的每一个人都具有创造力！大量学者的研究表明，不仅每个人都有创造力，而且通过一些有意义的训练，可以显著地改善我们的创造力，使之成为富于创造力的人。……创造力是我们学习与工作中的一匹骏马，学会驾驭，将会使我们的学习和工作如虎添翼。"
+    ]},
+    { src:"原书第三章 · 第 108 页", paras:[
+      "一切创造性的思想仅仅来自于深夜或我们思考其他某些事物时——诚然，这种情况并不鲜见，但绝非每每如此。一个学生不可能在考试之中退出并对老师说：「我在第五题上遇到困难，我得回家睡觉，因为到了深夜我会突然明白如何完成这道题！」"
+    ]}
+  ],
+  drills:[],
+  modern:[
+    { t:"应用想象力", who:"亚历克斯·奥斯本", year:1953, why:"脑风暴法的原典；本书「运用引发物激励思维」一节，是奥斯本清单法的课堂化。" },
+    { t:"创造力：心流与创新心理学", who:"米哈里·希斯赞特米哈伊", year:1996, why:"把「创造力是产生新思想的能力」放大成一套系统访谈研究的成果。" },
+    { t:"Zig Zag", who:"基思·索耶", year:2013, why:"创造力认知科学的八步模型——可视为第三章「训练能放大创造力」的现代实证版。" }
+  ]
+},
+{
+  id:"ch4", star:"分类", no:"四", title:"信息爆炸时代的基本功", pages:"原书第 140–173 页",
+  lead:"先定标准，再分层次——每一次分类，只能根据同一个标准进行。",
+  terms:[["classification","分类"],["criterion for classification","分类的标准"],["hierarchy","层级"],["subdivide","逐级划分"],["MECE","相互独立，完全穷尽"]],
+  intro:[
+    "分类是最容易被轻视的一章，却可能是今天最该重读的一章。信息过载不是互联网时代才有的病，1992 年的作者已经在为「面对大量信息如何整理」写专章。规则朴素：先明确分类的目的——因为事物的属性是多方面的，不同目的有不同的分类；每一次分类必须根据同一标准进行；必须按照一定的层次逐级进行，否则就会出现「越级划分」的错误。",
+    "书中举的例子至今好笑而准确：把自然界直接划分为动物、植物、矿物，就是越级划分——应当先分为有机界与无机界。分类不是整理癖，它是探索思考阶段给信息「组块」的手法，也是记忆章「精心复述」的实操。"
+  ],
+  excerpts:[
+    { src:"原书第四章 · 第 149 页", paras:[
+      "1. 明确分类的目的。因为事物的属性或关系是多方面的，不同目的会有不同的分类，所以首先需要明确分类的目的。……3. 每一种分类必须根据同一标准进行，也就是根据对象本身的某种属性或关系进行，并冠以恰当的表示其内容的名称。4. 分类必须按照一定的层次逐级进行，否则，就会出现越级划分的错误。如自然界直接划分为动物、植物、矿物就是越级划分，应先分为有机界和无机界。"
+    ]}
+  ],
+  drills:[],
+  modern:[
+    { t:"金字塔原理", who:"芭芭拉·明托", year:1987, why:"MECE——相互独立、完全穷尽——就是「同一标准 + 逐级划分」的咨询业表达。" },
+    { t:"思维导图", who:"东尼·博赞", year:1974, why:"把分类的层级结构画成一张放射状图；1992 年的「逐级划分」在这里变成了一种笔记法。" }
+  ]
+},
+{
+  id:"ch5", star:"知识的学习", no:"五", title:"读、听、问，以及把知识挂上墙", pages:"原书第 174–220 页",
+  lead:"浏览、发问、阅读、复述、复习——SQ3R 不是口诀，是给被动接收信息的人装上主动开关。",
+  terms:[["knowledge structure","知识结构"],["SQ3R","浏览—发问—阅读—复述—复习"],["active reading","主动阅读"],["critical questioning","批判性发问"],["prior knowledge","背景知识"]],
+  intro:[
+    "第五章处理「输入端」：阅读、听讲、发问。作者把阅读分成精读与泛读，把发问单列一节——「阅读中既要敢于又要善于发出疑问，以一种批判的、怀疑的眼光去读」。随后介绍 SQ3R 法：浏览（扫标题、序言、图表，抓住核心）、发问（把标题变成你脑中的问题）、阅读（带着问题读）、复述（合上书，用自己的话讲出核心）、复习（整理笔记、逐步脱离笔记复述要点）。",
+    "再往后是「知识结构」与「经验知识」：新知识只有挂到已有的结构上才算被拥有——这与第一章的记忆组块、第四章的分类，在全书内部悄悄完成了闭环。"
+  ],
+  excerpts:[
+    { src:"原书第五章 · 第 187 页", paras:[
+      "阅读中既要敢于又要善于发出疑问，以一种批判的、怀疑的眼光去读。通过发问，寻找出要点、精髓所在。精读中，应该做到精思熟虑，细品意琢；而在泛读时，我们则应该做到时间短、容量大，注重直觉印象。"
+    ]},
+    { src:"原书第五章 · 第 187–188 页", paras:[
+      "复述：在读完一章、一节或一段之后，关上书或文章，用自己的言语简要复述本章节或段的核心思想或推理解答过程。……复习：读完文章或全书后，整理一遍读书笔记，并据此获取对于各要点之间关系的总的印象，通过复述每一大小标题下的要点，来检查你的记忆理解情况，然后逐步脱离笔记，复述出全书或全文的各要点。"
+    ]}
+  ],
+  drills:[],
+  modern:[
+    { t:"如何阅读一本书", who:"艾德勒 & 范多伦", year:1940, why:"检视阅读与分析阅读，是 SQ3R 的详尽展开；两本书隔着五十年互相盖章。" },
+    { t:"学习之道", who:"芭芭拉·奥克利", year:2014, why:"「组块」与「知识结构」两章的现代版，写作面向所有学习者。" }
+  ]
+},
+{
+  id:"ch6", star:"学术交流", no:"六", title:"会解题，还要会说出答案", pages:"原书第 221–302 页",
+  lead:"听、说、读、写是接收与输出的两条通路——交流能力是练出来的，不是天生的。",
+  terms:[["communication","交流"],["encoding & decoding","编码与解码"],["formal communication","正式交流"],["oral presentation","口头报告"],["revision","完善与回顾"]],
+  intro:[
+    "最后一章回到「输出端」：解决问题的成果，要靠交流才能进入世界。从交流系统的组成讲到写作计划、提纲、初稿、完善与回顾，再到口头交流与书面交流，最后是图书馆（1992 年的「检索」一章，今天读来像一封写给纸本图书馆的情书）。",
+    "最动人的是它的立论：人的交流能力和意识是教育的结果——听和读是接收信息，说和写是向外输出信息，正是在交流能力与综合能力的多次不平衡中，人的整体能力被抬升起来。同传人读这一章，大概会会心一笑：他们选中的，恰好就是把「听与说」推到极限的职业。"
+  ],
+  excerpts:[
+    { src:"原书第六章 · 第 245–246 页", paras:[
+      "人的最基本的交流能力是听、说、读和写。在人尚未出生时就开始接受听的训练了，出生后随着听的能力提高学会了识别和模仿，逐渐培养说的能力，随着年龄的增长，逐渐地开始了读和写的训练教育……听和读是接受信息，说和写是向外输出信息……正是在交流能力与综合能力的多次不平衡中发展，使我们具有了较高的交流和解决问题的能力，从而提高我们的整体能力。"
+    ]}
+  ],
+  drills:[],
+  modern:[
+    { t:"让创意更有黏性", who:"奇普·希斯 & 丹·希斯", year:2007, why:"SUCCESs 六原则——把「完善与回顾」一节的写作功夫，翻译成了传播学的语言。" },
+    { t:"演讲的力量", who:"克里斯·安德森", year:2016, why:"「非正式交流过程——口头交流」一节的 TED 时代续篇。" }
+  ]
+}
+];
+
+/* ================= 通用 ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let toastTimer=null;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600);}
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ================= 封面 ================= */
+$("#bookCover").style.backgroundImage=`url(${COVER})`;
+
+/* ================= 星空背景 ================= */
+(function(){
+  const cv=$("#sky"),ctx=cv.getContext("2d");
+  let W,H,DPR,stars=[],rotY=0,rotV=0.00035,parX=0,parY=0,tarX=0,tarY=0,dragging=false,lx=0,ly=0,shoot=null,visible=true;
+  function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+    const n=Math.min(430,Math.max(160,Math.round(W*H/3800)));stars=[];
+    for(let i=0;i<n;i++)stars.push({x:(Math.random()*2-1),y:(Math.random()*2-1),z:Math.random()*1.6+0.25,r:Math.random()*1.4+0.3,tw:Math.random()*Math.PI*2,ts:0.4+Math.random()*1.2,c:Math.random()});
+  }
+  function project(s){const fov=1.1,z=s.z-rotY*0+0; /* rotation around Y */ const cy=Math.cos(rotY),sy=Math.sin(rotY);let x=s.x*cy - s.z*sy, zz=s.x*sy + s.z*cy;const k=fov/(fov+zz);return{x:W/2+(x*W*0.62+parX*40)*k,y:H/2+(s.y*H*0.62+parY*40)*k,k,zz};}
+  let last=0;
+  function frame(t){
+    if(visible&&!document.hidden){const dt=Math.min(50,t-last);
+      if(!dragging){rotY+=rotV*dt;rotV+= (0.00035-rotV)*0.002;}
+      parX+=(tarX-parX)*0.05;parY+=(tarY-parY)*0.05;
+      ctx.clearRect(0,0,W,H);
+      for(const s of stars){const p=project(s);if(p.zz>1.05||p.x<-20||p.x>W+20||p.y<-20||p.y>H+20)continue;
+        s.tw+=s.ts*dt/1000;const a=0.35+0.65*Math.abs(Math.sin(s.tw));
+        const R=s.r*(0.6+p.k*0.9);
+        ctx.beginPath();
+        if(s.c<0.12){ctx.fillStyle=`rgba(232,193,90,${a})`;}
+        else if(s.c<0.24){ctx.fillStyle=`rgba(143,176,255,${a*0.9})`;}
+        else{ctx.fillStyle=`rgba(244,240,226,${a*0.85})`;}
+        ctx.arc(p.x,p.y,R,0,7);ctx.fill();
+        if(R>1.7){ctx.beginPath();ctx.arc(p.x,p.y,R*3,0,7);ctx.fillStyle=`rgba(244,240,226,${a*0.05})`;ctx.fill();}
+      }
+      if(!shoot&&Math.random()<0.0022)shoot={x:Math.random()*W*0.7+W*0.15,y:Math.random()*H*0.35,vx:5+Math.random()*4,vy:2.2+Math.random()*2,life:1};
+      if(shoot){shoot.x+=shoot.vx*16*dt/1000*10;shoot.y+=shoot.vy*16*dt/1000*10;shoot.life-=dt/900;
+        ctx.strokeStyle=`rgba(247,226,168,${Math.max(0,shoot.life)*0.8})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(shoot.x,shoot.y);ctx.lineTo(shoot.x-shoot.vx*9,shoot.y-shoot.vy*9);ctx.stroke();
+        if(shoot.life<=0||shoot.x>W+60)shoot=null;}
+    }
+    last=t;requestAnimationFrame(frame);
+  }
+  addEventListener("resize",resize);resize();
+  addEventListener("pointermove",e=>{tarX=(e.clientX/W-0.5);tarY=(e.clientY/H-0.5);
+    if(dragging){rotV+=(e.clientX-lx)*0.000075;rotY+=(e.clientX-lx)*0.0022;lx=e.clientX;ly=e.clientY;}});
+  addEventListener("pointerdown",e=>{if(e.target.closest("#bookScene,.card,button,select,a,input,details,#voicepanel,#topnav"))return;dragging=true;lx=e.clientX;ly=e.clientY;});
+  addEventListener("pointerup",()=>dragging=false);
+  if(reduced){/*静态一帧*/rotV=0;requestAnimationFrame(frame);}
+  else requestAnimationFrame(frame);
+  document.addEventListener("visibilitychange",()=>{visible=!document.hidden;});
+})();
+
+/* ================= 3D 书封 ================= */
+(function(){
+  const book=$("#book3d"),scene=$("#bookScene");
+  let ry=-30,rx=9,vy=0,vx=0,drag=false,lx=0,ly=0,t=0;
+  function apply(){book.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;}
+  function loop(){t+=0.016;
+    if(!drag){ry+=vy;rx+=vx;vy*=0.94;vx*=0.94;
+      if(Math.abs(vy)<0.02){ry+= (-30+(Math.sin(t*0.5))*6-ry)*0.02;rx+=(9+(Math.cos(t*0.33))*2-rx)*0.02;}
+      rx=Math.max(-28,Math.min(46,rx));}
+    apply();requestAnimationFrame(loop);}
+  scene.addEventListener("pointerdown",e=>{drag=true;lx=e.clientX;ly=e.clientY;scene.setPointerCapture(e.pointerId);});
+  scene.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;ry+=dx*0.45;rx-=dy*0.25;vy=dx*0.12;vx=-dy*0.06;rx=Math.max(-28,Math.min(46,rx));});
+  addEventListener("pointerup",()=>drag=false);
+  if(!reduced)loop();else apply();
+})();
+
+/* ================= 渲染：章节 / 时间线 / 同传 / 读法 ================= */
+(function(){
+  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  /* 章节 */
+  const wrap=$("#chapters");
+  CHAPTERS.forEach((c,ci)=>{
+    const el=document.createElement("article");el.className="card chap reveal";el.id=c.id;
+    let h=`<div class="chap-head"><span class="chap-no">${c.no}</span><h3>${c.star} · ${c.title}</h3><span class="pages-pill">${c.pages}</span><span class="pill-prog" data-ch="${c.id}"></span></div>`;
+    h+=`<div class="intro">${c.intro.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
+    if(c.terms&&c.terms.length){
+      h+=`<h4>术语速记 · EN ↔ 中（点击听英文）</h4><div class="terms">`;
+      c.terms.forEach(([en,cn])=>{h+=`<button class="term" data-en="${esc(en)}"><span>${esc(en)}</span><i>${esc(cn)}</i></button>`;});
+      h+=`</div>`;
+    }
+    h+=`<div class="trial-cta"><button class="btn" data-trial="${c.id}">✦ 星之试炼 · 英文挑战</button><span class="trial-note">点开即练：英→中 · 中→英 · 词汇配对 · 不断提问</span></div>`;
+    if(c.excerpts.length){
+      h+=`<h4>金句摘录 · 可点段朗读</h4>`;
+      c.excerpts.forEach((ex,ei)=>{
+        const gid=`${c.id}-x${ei}`;
+        h+=`<div class="excerpt" data-gid="${gid}">
+          <div class="src">${esc(ex.src)}</div>
+          ${ex.paras.map((p,i)=>`<p class="para" data-g="${gid}" data-i="${i}" data-anth-para="${i}"><span class="pn">P${i+1}</span>${esc(p)}</p>`).join("")}
+          <div class="tts-bar">
+            <button class="tts-btn play" data-g="${gid}">▶ 从头连读</button>
+            <button class="tts-btn stop" data-g="${gid}">⏹ 停止</button>
+            <div class="tts-prog"><div class="txt">未开始</div><div class="rail"><div class="fill"></div></div></div>
+          </div></div>`;
+      });
+    }
+    if(c.drills&&c.drills.length){
+      h+=`<h4>原书练习 · 选</h4>`;
+      c.drills.forEach(d=>{h+=`<details class="drill"><summary>${esc(d.t)}</summary><div class="body">${esc(d.body)}</div></details>`;});
+    }
+    if(c.modern&&c.modern.length){
+      h+=`<h4>星轨 → 现在的书</h4><div class="track">`;
+      c.modern.forEach(m=>{h+=`<div class="row"><span class="node">✦</span><div><div class="who">《${esc(m.t)}》 · <b>${esc(m.who)}</b> · ${m.year}</div><div class="why">${esc(m.why)}</div></div></div>`;});
+      h+=`</div>`;
+    }
+    if(c.note)h+=`<p style="margin-top:14px;font-size:13.5px;color:var(--dim2)">${esc(c.note)}</p>`;
+    el.innerHTML=h;wrap.appendChild(el);
+  });
+  /* 时间线 */
+  const TL=[
+    [1910,"杜威《我们怎样思维》","反思性思维五步：问题解决进入教育视野"],
+    [1945,"波利亚《怎样解题》","四步表：弄清—计划—执行—回顾（本书策略的祖父）"],
+    [1953,"奥斯本《应用想象力》","脑风暴法问世"],
+    [1956,"布鲁姆 教育目标分类","知识—领会—运用—分析—综合—评价"],
+    [1972,"纽厄尔 & 西蒙《人类问题解决》","密码算术题与启发式搜索进课堂"],
+    ["1970s","伍兹 六步策略","麦克马斯特大学化工系：补入「探索思考」与态度成分，研究小组历时 15 年"],
+    [1985,"Gile 口译认知负荷模型","同传＝有限认知资源的分配问题（1995 年成专著出版）"],
+    [1992,"《解决问题的策略与技能》","选修课讲义在清华试讲后出版 · 印数 5000 · 本书五步策略成型"],
+    [2011,"卡尼曼《思考，快与慢》","系统一与系统二"],
+    [2014,"《认知天性》","检索练习与间隔重复成为主流"],
+    [2019,"Bulletproof Problem Solving","七步法：策略谱系在商业咨询中的最新一环"],
+  ];
+  $("#tl").innerHTML=TL.map(([y,t,d])=>`<div class="tl-item${y===1992?" hi":""}"><div class="tl-dot"></div><div class="y">${y}</div><div class="t">${t}</div><div class="d">${d}</div></div>`).join("");
+  /* 同传 */
+  $("#tcCard").innerHTML=`
+  <p style="margin-bottom:6px">同传研究这边，<em class="k">Daniel Gile</em> 在 1985 年提出了同声传译的「认知负荷模型」（1995 年成专著出版）：听辨分析、记忆、译语产出、协调，几股力量同时在争夺同一份有限的加工资源。而这本书的绪论里，解决问题的组成成分被写成「策略 + 思维技能 + 必要条件 + 评价 + 态度」。这本书和同传模型几乎同时，在不同领域想到了同一件事。下面是六章与同传训练的对应。</p>
+  <div class="terms" style="margin:2px 0 18px">
+    <button class="term" data-en="effort model"><span>effort model</span><i>（认知）精力分配模型</i></button>
+    <button class="term" data-en="listening and analysis"><span>listening &amp; analysis</span><i>听辨分析</i></button>
+    <button class="term" data-en="memory effort"><span>memory effort</span><i>记忆努力</i></button>
+    <button class="term" data-en="production"><span>production</span><i>译语产出</i></button>
+    <button class="term" data-en="coordination"><span>coordination</span><i>协调</i></button>
+  </div>
+  <div class="tongchuan-grid">
+    <div class="tc-cell"><div class="tag">绪论 ↔ 模型</div><div class="pair">组成成分 ↔ 精力分配</div><p>Gile 把同传拆成 Listening & Analysis、Memory、Production、Coordination 四种 effort；本书把解决问题拆成五种成分。共同的前提：认知资源有限，所以必须有意识地分配与取舍。</p></div>
+    <div class="tc-cell"><div class="tag">第二章 ↔ 译前准备</div><div class="pair">五步策略 ↔ 译前的探索思考</div><p>同传现场没有「拟定计划」的时间——所以伍兹补的那一步「探索思考」要整体前移到译前：读完会议资料，先问「这场会的真问题是什么、路径有哪些」，正是五步策略的第二步。</p></div>
+    <div class="tc-cell"><div class="tag">第一章 ↔ 笔记法</div><div class="pair">7±2 ↔ 口译笔记</div><p>短时记忆只有 7±2 个组块，来得过猛就会溢出。口译笔记的本质，是把组块外化到纸上；「精心复述」——组织、分类、与旧知挂钩、重新组块（Rechunk）——就是笔记符号系统的认知原理。</p></div>
+    <div class="tc-cell"><div class="tag">第四章 ↔ 词汇积累</div><div class="pair">分类标准 ↔ 主题词汇场</div><p>按场景、主题、逻辑关系分类建立术语库（每一层只用同一个标准），比乱序背词表更贴近记忆原理——分类编码正是信息进入长时记忆的通道。</p></div>
+    <div class="tc-cell"><div class="tag">第三章 ↔ 译语产出</div><div class="pair">引发物 ↔ 多路径表达</div><p>脑风暴的「引发物」（类比、变形、随机刺激）用于同传，就是译语的多路径储备：一个意思预备两三种说法，卡住时切换路径，而不是硬撞。</p></div>
+    <div class="tc-cell"><div class="tag">态度 ↔ 现场心理</div><div class="pair">焦虑与紧张 ↔ 怯场</div><p>原书反复强调：焦虑和紧张可能妨碍成功；伍兹六步的第一步「决定要做（I want to, and I can）」本书让它贯穿始终——这与同传训练里的心理建设完全是同一件事。</p></div>
+  </div>
+  <h4 style="font-size:13.5px;letter-spacing:.3em;color:var(--gold);margin:26px 0 12px;font-weight:600">试一试 · 英汉互译（英 → 中 → 英）</h4>
+  <details class="drill"><summary>练习一 · 五步策略 英→中→英</summary><div class="body">
+    <p class="en-src">Problem solving begins with defining the problem: what is given, what is required, and what constraints apply. Before making a plan, skilled solvers explore — they look for alternative approaches and simplify the problem where possible. Then comes the plan, followed by careful execution. The last step, looking back, is the one most often skipped, yet it is what turns a solved problem into a reusable method.</p>
+    <button class="tts-btn en-play" type="button">🔊 听原文（英）</button>
+    <div class="steps"><b>① 英→中</b>：笔译或视译，限时 5 分钟；constraint、approach、execution 不许含糊。<b>② 对照</b>：逐句与原文比对，标出译得含糊的术语。<b>③ 中→英回译</b>：合上原文，把中文译回英文。<b>④ 对照原文自评</b>：✓ 一致 / 🔁 有出入——有出入的句子立即重译一遍（回译是检验真懂的唯一标准）。</div>
+  </div></details>
+  <details class="drill"><summary>练习二 · 短时记忆与组块 英→中→英</summary><div class="body">
+    <p class="en-src">Short-term memory holds about seven items, plus or minus two. Everything that enters long-term memory must first pass through this narrow buffer. Mechanical rehearsal is passive and weak; elaborative rehearsal — organizing, classifying and linking new information to what you already know — builds larger chunks and moves them into long-term memory.</p>
+    <button class="tts-btn en-play" type="button">🔊 听原文（英）</button>
+    <div class="steps"><b>① 英→中</b>：注意 plus or minus two、pass through 的处理。<b>② 对照</b>原文。<b>③ 中→英回译</b>。<b>④ 对照原文自评</b>：✓ / 🔁，有出入立即重译。译完想一想：口译笔记的本质，就是这一段说的「把组块外化」。</div>
+  </div></details>
+  <details class="drill"><summary>练习三 · 译前 SQ3R 英→中→英</summary><div class="body">
+    <p class="en-src">Survey the document first: read the headings, the abstract and the charts to catch its core ideas. Turn each heading into a question of your own. Read to answer those questions, then close the document and recite the main points in your own words. Finally, review your notes until you can retell the whole document without them.</p>
+    <button class="tts-btn en-play" type="button">🔊 听原文（英）</button>
+    <div class="steps"><b>① 英→中</b>：survey / recite / review 三个词务必译准。<b>② 对照</b>原文。<b>③ 中→英回译</b>。<b>④ 对照原文自评</b>：✓ / 🔁。加分项：拿你下一场会的真实译前材料，把这五步真走一遍。</div>
+  </div></details>`;
+  /* 读法 */
+  $("#howtoCard").innerHTML=`
+  <div class="step"><div class="n"></div><div><h5>第一遍 · 看星图（半小时）</h5><p>只读本页：星图 + 八段导读 + 每章的「星轨」。目标是记住全书的骨架：问题—了解自己—五步策略—创造力—分类—知识—交流。</p></div></div>
+  <div class="step"><div class="n"></div><div><h5>第二遍 · 夜航（两晚）</h5><p>打开原书，只精读两章：第二章（策略）和你最需要的章节。边读边点本页的摘录朗读对照；把第二章末的密码算术题认真做一遍——那是全书方法论的自测题。</p></div></div>
+  <div class="step"><div class="n"></div><div><h5>第三遍 · 顺星轨（一个月）</h5><p>按每章的「星轨」挑一本现代书接着读，读时用原书第五章的 SQ3R：浏览—发问—阅读—复述—复习。读完回头更新你对 1992 年那颗星的看法：它到底领先了时代，还是只是被时代忘了。</p></div></div>`;
+})();
+
+/* ================= 星航进度 ================= */
+const P=(function(){
+  const KEY="starryProgV1";
+  const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  let st;
+  try{st=JSON.parse(lsGet(KEY)||"{}")||{}}catch(e){st={}}
+  st.xp=st.xp||0;st.ch=st.ch||{};st.drills=st.drills||{};st.tcTerm=st.tcTerm||0;st.trial=st.trial||{};
+  const IDS=CHAPTERS.map(c=>c.id);
+  function chState(id){const o=st.ch[id]||(st.ch[id]={});o.visit=o.visit||0;o.term=o.term||0;o.audio=o.audio||0;o.track=o.track||0;return o;}
+  function items(id){const c=CHAPTERS.find(x=>x.id===id);const a=[["visit","到访"],["audio","摘录"],["term","术语"]];if(c&&c.modern&&c.modern.length)a.push(["track","星轨"]);return a;}
+  function score(id){const o=chState(id);return items(id).reduce((n,[k])=>n+(o[k]?1:0),0);}
+  function max(id){return items(id).length;}
+  function litCount(){return IDS.filter(id=>score(id)===max(id)).length;}
+  function save(){lsSet(KEY,JSON.stringify(st));render();}
+  function dots(id){const o=chState(id);return items(id).map(([k])=>`<span class="${o[k]?"":"off"}">●</span>`).join("");}
+  function render(){
+    const chip=$("#xpChip");
+    if(chip){const lit=litCount();chip.textContent=`✦ ${st.xp} 星尘 · ${lit}/${IDS.length} 星`;chip.classList.toggle("done",lit===IDS.length);}
+    $$(".pill-prog").forEach(p=>{const id=p.dataset.ch,s=score(id),m=max(id);p.textContent=`✦ ${s}/${m}`;p.classList.toggle("lit",s===m);});
+    $$("[data-trial]").forEach(b=>{const on=!!st.trial[b.dataset.trial];b.textContent=on?"✦ 星之试炼 · 已通过 ✓":"✦ 星之试炼 · 英文挑战";b.classList.toggle("done",on);});
+    const rows=$("#cabinRows");
+    if(rows)rows.innerHTML=`<div class="cabin-total">星尘 ${st.xp} · 点亮 ${litCount()}/${IDS.length} 星 · 特训 ${Object.keys(st.drills).length}/3 · 试炼 ${Object.keys(st.trial).length}/8</div>`+
+      IDS.map(id=>{const c=CHAPTERS.find(x=>x.id===id);return `<div class="cabin-row"><span class="nm">${c.star}</span><span class="dots">${dots(id)}</span><span class="n">${score(id)}/${max(id)}</span></div>`;}).join("");
+  }
+  function grant(id,key,xp){const o=chState(id);if(o[key])return;o[key]=1;st.xp+=xp;save();}
+  /* 到访 + 星轨：滚动观察 */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;const el=e.target;
+    if(el.classList.contains("chap"))grant(el.id,"visit",5);
+    else if(el.dataset.track==="1")grant(el.dataset.ch,"track",5);
+    io.unobserve(el);
+  }),{threshold:0.4});
+  $$(".chap").forEach(el=>io.observe(el));
+  $$(".chap .track").forEach(el=>{el.dataset.track="1";el.dataset.ch=el.closest(".chap").id;io.observe(el);});
+  /* 练习展开 */
+  document.addEventListener("toggle",e=>{
+    const d=e.target;
+    if(d.tagName!=="DETAILS"||!d.open||!d.classList.contains("drill"))return;
+    const key=(d.querySelector("summary")||{}).textContent||String(Math.random());
+    if(st.drills[key])return;
+    st.drills[key]=1;st.xp+=5;save();
+  },true);
+  /* 术语：章节 chip 记到章；同传页 chip 全局一次 */
+  function term(btn){
+    const chap=btn.closest(".chap");
+    if(chap)grant(chap.id,"term",2);
+    else if(!st.tcTerm){st.tcTerm=1;st.xp+=2;save();}
+  }
+  /* 摘录组读完 */
+  function audioDone(gid){
+    const id=gid.replace(/-x\d+$/,"");const o=chState(id);
+    if(!o.audio){o.audio=1;st.xp+=10;save();toast("✓ 一段摘录读完 · 星尘 +10");}
+  }
+  /* 打卡报文 */
+  function report(){
+    const d=new Date(),pad=n=>String(n).padStart(2,"0");
+    return `✦ 星航打卡 ${pad(d.getMonth()+1)}-${pad(d.getDate())}\n星尘 ${st.xp} · 点亮 ${litCount()}/${IDS.length} 星 · 同传特训练习 ${Object.keys(st.drills).length}/3 · 星之试炼 ${Object.keys(st.trial).length}/8\n`+
+      IDS.map(id=>{const c=CHAPTERS.find(x=>x.id===id);return `${c.star} ${score(id)}/${max(id)}`;}).join(" · ")+
+      `\n——《解决问题的策略与技能》星空学习包`;
+  }
+  $("#copyCard").addEventListener("click",async()=>{
+    const txt=report();
+    try{await navigator.clipboard.writeText(txt);toast("打卡报文已复制，去群里粘贴即可");}
+    catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");toast("打卡报文已复制，去群里粘贴即可");}catch(e2){toast("复制失败，请截图星航卡");}
+      ta.remove();}
+  });
+  $("#resetProg").addEventListener("click",()=>{
+    if(!confirm("确定清空全部星航进度？"))return;
+    st={xp:0,ch:{},drills:{},tcTerm:0,trial:{}};save();toast("进度已重置");
+  });
+  render();
+  return {grant,term,audioDone,score,max,
+    addXP(n){st.xp+=n;save();},
+    trialDone(id){if(!st.trial[id]){st.trial[id]=1;st.xp+=10;save();toast("✦ 试炼完成 · 星尘 +10");}else save();},
+    trialCount(){return Object.keys(st.trial).length;}};
+})();
+
+/* ================= 星之试炼 · 题库 ================= */
+const TRIALS={
+"xu-qi":{take:"一门在清华试讲过三次的选修课，把「怎样解决问题」变成了一门正经学问。",pool:[
+ {t:"e2c",q:"lecture notes",opts:["讲义","教科书","讲座录音"],ans:0,exp:"lecture notes＝讲义——本书的前身正是一部清华讲义。"},
+ {t:"mc",q:"这本书的前身是什么？",opts:["一部十章的清华讲义","一本翻译技巧教材","一套口译题库"],ans:0,exp:"后记：讲义原为十章，选修课试讲三次后压缩改写成书。"},
+ {t:"c2e",q:"「全校性选修课」",opts:["university-wide elective","national curriculum","optional homework"],ans:0,exp:"university-wide＝全校性的；elective＝选修课（反义：compulsory 必修）。"},
+ {t:"mc",q:"编著者在清华把这门选修课试讲了几次？",opts:["三次","一次","五次"],ans:0,exp:"后记原话：开设全校性选修课「试用了三次」。"}]},
+"xu-lun":{take:"问题＝没有现成方法可循的情境；它因人因时而异——今天的难题，可能是明天的习题。",pool:[
+ {t:"e2c",q:"problem situation",opts:["问题情境","问题类型","问题背景"],ans:0,exp:"situation＝情境；problem situation＝「没有直接明显的方法、想法或途径可遵循的情境」。"},
+ {t:"mc",q:"书本问题与现实问题的关键区别？",opts:["现实问题信息不充分且互相矛盾，没有唯一正确解","现实问题一定比书本问题难","书本问题不需要运用知识"],ans:0,exp:"原书：现实问题「信息并非充分必要，且有许多信息相互矛盾」，只有更好没有最好。"},
+ {t:"c2e",q:"「约束（条件）」",opts:["constraint","construction","contradiction"],ans:0,exp:"constraint＝约束条件；criterion＝准则——题目的限制与判分标准，两个词都要拿得下。"},
+ {t:"mc",q:"作者强调「问题」最重要的特性是？",opts:["相对性：因人、因时、因地而异","绝对性：对所有人都一样","永恒性：一旦是问题就永远是问题"],ans:0,exp:"对某人是问题，对另一个人可能不是；过去是问题的，现在可能不是。"}]},
+"ch1":{take:"短时记忆只有 7±2 个组块；精心复述——组织、分类、挂钩——才是通往长时记忆的通道。",pool:[
+ {t:"e2c",q:"chunking",opts:["组块","复述","遗忘"],ans:0,exp:"chunk＝组块；把零散信息打成大块，绕开 7±2 的容量限制——口译笔记的原理。"},
+ {t:"mc",q:"短时记忆的容量大约是？",opts:["7±2 个项目","100 个项目","3 个以下"],ans:0,exp:"原书第一章：一般认为是 7±2 个项目，保持时间很短。"},
+ {t:"c2e",q:"「精心复述」",opts:["elaborative rehearsal","mechanical rehearsal","extensive reading"],ans:0,exp:"elaborate＝精细加工；精心复述＝组织、分类、与已有记忆挂钩（反义：mechanical rehearsal 机械复述）。"},
+ {t:"mc",q:"机械复述的毛病在于？",opts:["被动消极，信息难以转入长时记忆","速度太快跟不上","必须大声念出来"],ans:0,exp:"原书：机械复述「十分被动消极」，很难有所作为。"},
+ {t:"e2c",q:"mental set",opts:["思维定势","精神状态","记忆广度"],ans:0,exp:"mental set＝思维定势——用老路子看新问题，是第三章要拆的创造力障碍之一。"}]},
+"ch2":{take:"弄清问题→探索思考→拟定计划→实现计划→回顾总结；回顾是收获的季节，只种不收最可惜。",pool:[
+ {t:"mc",q:"五步策略的正确顺序是？",opts:["弄清问题→探索思考→拟定计划→实现计划→回顾总结","弄清问题→拟定计划→探索思考→实现计划→回顾总结","探索思考→弄清问题→拟定计划→回顾总结→实现计划"],ans:0,exp:"表 2-1：Define→Explore→Plan→Do it→Look Back。"},
+ {t:"e2c",q:"heuristic search",opts:["启发式搜索","全面穷举搜索","随机抽样搜索"],ans:0,exp:"heuristic＝启发式的；用「限制最多的列先行」的巧劲，6 步替代 3×10⁶ 次盲试。"},
+ {t:"mc",q:"密码算术题中，选择性搜索首先挑选？",opts:["限制最多的那一列","字母最少的一列","最右边一列"],ans:0,exp:"原书第三条原则：找「限制最大的那一列」运算——简化问题，各个击破。"},
+ {t:"c2e",q:"「回顾总结」",opts:["look back","look up","look forward"],ans:0,exp:"波利亚四步表的第四步就叫 Look Back；本书把它比作收获的季节。"},
+ {t:"mc",q:"本书对伍兹六步策略做的改动是？",opts:["删去「决定要做」，让态度贯穿全程","恢复波利亚的四步原样","增加「检查答案」一步"],ans:0,exp:"原书：决心与信心应贯穿始终而非列为第一步——故删去第一步，得五步。"}]},
+"ch3":{take:"创造力＝产生新思想的能力，人人都有、可以训练；好想法多出现在脑风暴的后半段。",pool:[
+ {t:"e2c",q:"brainstorming",opts:["脑风暴","脑成像","快速阅读"],ans:0,exp:"奥斯本 1953 年提出；规则之一是 deferred judgment（延迟评判）。"},
+ {t:"mc",q:"吉尔福特的研究发现，好想法主要出现在？",opts:["脑风暴的后半段","脑风暴的最开始","讨论结束以后"],ans:0,exp:"原书引吉尔福特：100 个好想法中有 75 个出自后半段——撑过前半段的平庸。"},
+ {t:"c2e",q:"「延迟评判」",opts:["deferred judgment","immediate feedback","peer review"],ans:0,exp:"defer＝推迟；先产生、后评判，想法才敢冒出来。"},
+ {t:"mc",q:"书中给创造力的定义是？",opts:["产生新思想的能力","罕见的天赋","艺术领域的灵感"],ans:0,exp:"「新」可相对于世界、团体甚至自我——所以人人都有创造力。"}]},
+"ch4":{take:"一次分类只用一个标准，逐级划分、不可越级——先问「为什么分」。",pool:[
+ {t:"e2c",q:"MECE",opts:["相互独立，完全穷尽","相互依赖，部分重叠","按时间先后排列"],ans:0,exp:"Mutually Exclusive, Collectively Exhaustive——《金字塔原理》的分类金标准。"},
+ {t:"mc",q:"「自然界分为动物、植物、矿物」错在？",opts:["越级划分","标准不统一","根本不是分类"],ans:0,exp:"应先分有机界与无机界——分类必须按层次逐级进行。"},
+ {t:"c2e",q:"「逐级划分」",opts:["subdivide","superimpose","summarize"],ans:0,exp:"sub-＝逐层，divide＝划分；每往下一层，仍只用同一个标准。"},
+ {t:"mc",q:"分类前首先要明确的是？",opts:["分类的目的","类别的数量","命名是否好听"],ans:0,exp:"原书第 1 条：不同目的会有不同的分类——先问「为什么分」。"}]},
+"ch5":{take:"浏览→发问→阅读→复述→复习：把被动接收换成主动求解。",pool:[
+ {t:"mc",q:"SQ3R 的正确顺序是？",opts:["浏览→发问→阅读→复述→复习","阅读→浏览→发问→复习→复述","发问→阅读→浏览→复述→复习"],ans:0,exp:"Survey→Question→Read→Recite→Review。"},
+ {t:"e2c",q:"prior knowledge",opts:["背景知识","优先权限","先修课程"],ans:0,exp:"prior＝先前的；新知识要挂到已有结构上，挂靠点就是 prior knowledge。"},
+ {t:"c2e",q:"「复述（SQ3R 的第二个 R）」",opts:["recite","receive","review"],ans:0,exp:"recite＝合上书用自己的话讲核心；review 才是复习——两个 R 别混。"},
+ {t:"mc",q:"「发问」一节的核心主张是？",opts:["以批判、怀疑的眼光边读边问","尽量少问以节省时间","只问标准答案"],ans:0,exp:"原书：阅读中「既要敢于又要善于发出疑问」。"}]},
+"ch6":{take:"听读是输入，说写是输出；交流能力与综合能力在多次不平衡中共同抬升。",pool:[
+ {t:"e2c",q:"encoding & decoding",opts:["编码与解码","编译与调试","输入与存储"],ans:0,exp:"交流两端：传者把思想编成符号（encode），受者再还原（decode）。"},
+ {t:"mc",q:"书中交流能力的基本四要素是？",opts:["听、说、读、写","视、听、触、嗅","词、句、篇、章"],ans:0,exp:"原书：听和读是接受信息，说和写是向外输出信息。"},
+ {t:"c2e",q:"「口头报告」",opts:["oral presentation","oral examination","annual report"],ans:0,exp:"presentation＝当众陈述；同传输出的近亲——都是「想清楚后当场说好」。"},
+ {t:"mc",q:"交流能力与整体能力的关系，书中认为？",opts:["在多次不平衡中相互抬升","交流好学习自然就好","两者互不相干"],ans:0,exp:"原书：正是在交流能力与综合能力的多次不平衡中，整体能力得到提高。"}]}
+};
+window.__TRIALS__=TRIALS;
+
+/* ================= 星之试炼 · 引擎 ================= */
+const TRIAL=(function(){
+  const modal=$("#trial"),body=$("#trialBody"),title=$("#trialTitle");
+  const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(p=>p[1]);
+  let cur=null,list=[],idx=0,wrongList=[],trialMode=1,firstOK=0,matchMiss=0;
+  function chapter(){return CHAPTERS.find(x=>x.id===cur);}
+  function open(id){cur=id;title.textContent=`✦ 星之试炼 · ${chapter().star}`;modal.classList.add("open");document.body.style.overflow="hidden";newRound();}
+  function close(){modal.classList.remove("open");document.body.style.overflow="";}
+  function newRound(){const T=TRIALS[cur];list=shuf(T.pool).slice(0,4).map(q=>({q,opts:shuf(q.opts)}));idx=0;wrongList=[];trialMode=1;firstOK=0;matchMiss=0;askNext();}
+  function prog(txt){const p=body.querySelector(".trial-prog");if(p)p.textContent=txt;}
+  function askNext(){
+    if(idx<list.length)return ask(list[idx]);
+    if(trialMode===1){trialMode=2;list=wrongList.slice();wrongList=[];idx=0;if(list.length)return askNext();}
+    else if(wrongList.length){list=wrongList.slice();wrongList=[];idx=0;return askNext();}
+    return matchStep();
+  }
+  function ask(item){
+    const {q,opts}=item,ansVal=q.opts[q.ans];
+    body.innerHTML="";
+    const pg=document.createElement("div");pg.className="trial-prog";
+    pg.textContent=trialMode===1?`第 ${idx+1} / ${list.length} 题 · 首过答对 +3 星尘`:`订正 · 还剩 ${list.length} 题（订正不计星，通过才完成）`;
+    const qel=document.createElement("div");qel.className="trial-q"+(q.t==="e2c"?"":" cn");qel.textContent=q.q;
+    const box=document.createElement("div");box.className="trial-opts";
+    const exp=document.createElement("div");exp.className="trial-exp";exp.hidden=true;
+    const nxt=document.createElement("button");nxt.className="btn";nxt.hidden=true;
+    body.append(pg,qel,box,exp,nxt);
+    let answered=false;
+    opts.forEach(val=>{
+      const b=document.createElement("button");b.className="opt";b.textContent=val;
+      b.addEventListener("click",()=>{
+        if(answered)return;answered=true;
+        const ok=val===ansVal;
+        box.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+        if(ok){b.classList.add("ok");if(trialMode===1){firstOK++;P.addXP(3);}}
+        else{b.classList.add("bad");box.querySelectorAll(".opt").forEach(x=>{if(x.textContent===ansVal)x.classList.add("ok");});wrongList.push(item);}
+        exp.textContent=(ok?"✓ 正确 · ":"✗ 正确答案：")+q.exp;
+        exp.hidden=false;
+        nxt.textContent=ok?"继续 →":"重做这道 →";
+        nxt.hidden=false;
+        nxt.onclick=()=>{idx++;askNext();};
+        nxt.focus();
+      });
+      box.appendChild(b);
+    });
+    prog(trialMode===1?`第 ${idx+1} / ${list.length} 题 · 英→中 / 中→英 / 理解`:`订正 · 剩 ${list.length} 题`);
+  }
+  function matchStep(){
+    const c=chapter();const terms=shuf(c.terms).slice(0,Math.min(4,c.terms.length));
+    const L=shuf(terms),R=shuf(terms);
+    body.innerHTML="";
+    const pg=document.createElement("div");pg.className="trial-prog";pg.textContent="词汇配对 · 点击英文，再点它的中文";
+    const hint=document.createElement("div");hint.className="match-hint";hint.textContent="配对完成 +4 星尘";
+    const grid=document.createElement("div");grid.className="match-grid";
+    const colL=document.createElement("div");colL.className="mcol";const colR=document.createElement("div");colR.className="mcol";
+    grid.append(colL,colR);body.append(pg,hint,grid);
+    let sel=null,doneN=0;
+    function progUpd(){prog(`词汇配对 · 剩 ${terms.length-doneN} 对`);}
+    function chip(term,cnSide){
+      const b=document.createElement("button");b.className="mchip";b.textContent=cnSide?term[1]:term[0];
+      b.addEventListener("click",()=>{
+        if(b.classList.contains("done"))return;
+        if(!cnSide){colL.querySelectorAll(".mchip").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel={b,term};return;}
+        if(!sel)return;
+        if(sel.term===term){b.classList.add("done");sel.b.classList.remove("sel");sel.b.classList.add("done");doneN++;sel=null;progUpd();
+          if(doneN===terms.length){P.addXP(4);setTimeout(summary,350);}}
+        else{b.classList.add("bad");setTimeout(()=>b.classList.remove("bad"),350);matchMiss++;}
+      });
+      return b;
+    }
+    L.forEach(t=>colL.appendChild(chip(t,false)));
+    R.forEach(t=>colR.appendChild(chip(t,true)));
+    progUpd();
+  }
+  function summary(){
+    const T=TRIALS[cur];
+    P.trialDone(cur);
+    body.innerHTML="";
+    const w=document.createElement("div");w.className="trial-sum";
+    w.innerHTML=`<div class="big">✦ 试炼小结 · ${chapter().star}</div>
+      <div>首过全对 <b class="gold">${firstOK} / 4</b> · 配对失误 ${matchMiss} 次 · 本轮星尘已入账</div>`;
+    const tk=document.createElement("div");tk.className="tk";
+    tk.innerHTML=`<b class="gold">带走一句话：</b>${T.take}`;
+    const row=document.createElement("div");row.style.cssText="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap";
+    const again=document.createElement("button");again.className="btn";again.textContent="🔁 再来一轮（换题重问）";again.addEventListener("click",newRound);
+    const back=document.createElement("button");back.className="btn ghost";back.textContent="收工，回到星图";back.addEventListener("click",close);
+    row.append(again,back);w.append(tk,row);body.appendChild(w);
+  }
+  document.addEventListener("click",e=>{const b=e.target.closest("[data-trial]");if(b)open(b.dataset.trial);});
+  $("#trialClose").addEventListener("click",close);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+  return{open,close};
+})();
+
+/* ================= 星图 ================= */
+(function(){
+  const cv=$("#starmap"),ctx=cv.getContext("2d"),tip=$("#mapTip");
+  const POS={"xu-qi":[.10,.16],"xu-lun":[.26,.36],"ch1":[.15,.66],"ch2":[.38,.78],"ch3":[.60,.28],"ch4":[.55,.58],"ch5":[.76,.44],"ch6":[.89,.74]};
+  const LINKS=[["xu-qi","xu-lun"],["xu-lun","ch1"],["ch1","ch2"],["ch2","ch3"],["ch3","ch4"],["ch4","ch5"],["ch5","ch6"],["ch2","ch4"],["ch2","ch5"],["ch1","ch5"]];
+  const CROSS=new Set(["ch2-ch4","ch2-ch5","ch1-ch5"]);
+  let W,H,DPR,t=0,hover=null,mx=0,my=0;
+  function layout(){const w=cv.clientWidth,h=cv.clientHeight;return Object.fromEntries(CHAPTERS.map(c=>{const[ux,uy]=POS[c.id];return[c.id,{x:ux*w,y:uy*h,c}];}));}
+  function resize(){DPR=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+  addEventListener("resize",resize);resize();
+  const orbits=CHAPTERS.map((c,i)=>({id:c.id,a:Math.random()*7,sp:0.0012+0.0009*(i%3),r:24+(i%3)*9}));
+  cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
+    const L=layout();hover=null;
+    for(const c of CHAPTERS){const p=L[c.id];if(Math.hypot(mx-p.x,my-p.y)<20){hover=c;break;}}
+    cv.style.cursor=hover?"pointer":"default";
+    if(hover){const p=L[hover.id];
+      const mods=hover.modern.map(m=>`《${m.t}》`).join("、")||"（原点星，无伴星）";
+      tip.innerHTML=`<b>${hover.star} · ${hover.title}</b><div class="m">${hover.lead}</div><div class="m" style="color:#b49bff">伴星：${mods}</div>`;
+      tip.style.left=p.x+"px";tip.style.top=p.y+"px";tip.style.opacity=1;
+    }else tip.style.opacity=0;
+  });
+  cv.addEventListener("pointerleave",()=>{hover=null;tip.style.opacity=0;});
+  cv.addEventListener("click",()=>{if(hover){document.getElementById(hover.id).scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});toast(`已跃迁至「${hover.star}」`);}});
+  function loop(){t+=0.016;ctx.clearRect(0,0,W,H);const L=layout();
+    /* 连线 */
+    for(const[a,b]of LINKS){const p=L[a],q=L[b];const cross=CROSS.has(`${a}-${b}`)||CROSS.has(`${b}-${a}`);
+      ctx.strokeStyle=cross?"rgba(180,155,255,.16)":"rgba(232,193,90,.20)";ctx.lineWidth=1;ctx.setLineDash(cross?[3,5]:[]);
+      ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
+    ctx.setLineDash([]);
+    /* 伴星 */
+    orbits.forEach(o=>{const p=L[o.id];o.a+=o.sp*(reduced?0:1);
+      for(let k=0;k<p.c.modern.length;k++){const a=o.a+k*2.1,r=o.r+k*4;
+        const x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r*0.62;
+        ctx.beginPath();ctx.arc(x,y,2.1,0,7);ctx.fillStyle="rgba(180,155,255,.85)";ctx.fill();}});
+    /* 主星 */
+    for(const c of CHAPTERS){const p=L[c.id];const hov=hover&&hover.id===c.id;
+      const pu=reduced?1:1+0.10*Math.sin(t*2+p.x);
+      const R=(c.id==="xu-qi"?9:12)*(hov?1.35:1)*pu;
+      const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,R*6);
+      g.addColorStop(0,`rgba(247,226,168,${hov?0.9:0.55})`);g.addColorStop(0.35,`rgba(232,193,90,${hov?0.5:0.25})`);g.addColorStop(1,"rgba(232,193,90,0)");
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,R*6,0,7);ctx.fill();
+      ctx.beginPath();ctx.arc(p.x,p.y,R,0,7);ctx.fillStyle=c.id==="xu-qi"?"#f4f0e2":"#f7e2a8";ctx.fill();
+      /* 星航进度：弧线 + 满环 */
+      const sc=P.score(c.id),mx=P.max(c.id);
+      if(sc>0){ctx.beginPath();ctx.strokeStyle="rgba(127,216,164,.95)";ctx.lineWidth=2.2;
+        ctx.arc(p.x,p.y,R+6,-Math.PI/2,-Math.PI/2+Math.PI*2*(sc/mx));ctx.stroke();}
+      if(sc===mx){ctx.setLineDash([2,4]);ctx.beginPath();ctx.strokeStyle="rgba(232,193,90,.8)";ctx.lineWidth=1;
+        ctx.arc(p.x,p.y,R+12,0,7);ctx.stroke();ctx.setLineDash([]);}
+      ctx.font=`${hov?15:13.5}px "Songti SC","Noto Serif SC",serif`;ctx.textAlign="center";
+      ctx.fillStyle=hov?"#f7e2a8":"rgba(236,231,216,.88)";
+      ctx.fillText(c.star,p.x,p.y+ (c.y<0.5?-R-12:R+24));
+    }
+    if(!document.hidden&&!reduced)requestAnimationFrame(loop);else if(document.hidden)setTimeout(()=>requestAnimationFrame(loop),800);else requestAnimationFrame(loop);
+  }
+  new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!loop.running){loop.running=true;requestAnimationFrame(loop);}else if(!e.isIntersecting)loop.running=false;});},{threshold:0.05}).observe(cv);
+})();
+
+/* ================= 朗读 TTS ================= */
+const TTS=(function(){
+  const has="speechSynthesis" in window;
+  let voices=[],voice=null,rate=0.95,group=null,idx=0,watch=null,started=false;
+  const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  function loadVoices(){if(!has)return;voices=speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang));
+    voices.sort((a,b)=>(b.localService-a.localService)||(/google/i.test(a.name)-/google/i.test(b.name)));
+    const sel=$("#voiceSel");sel.innerHTML=voices.length?voices.map((v,i)=>`${v.localService?"":""}${v.name}（${v.lang}）${/enhanced|premium|natural|neural|elite|增强|升级/i.test(v.name)?" ✨":""}`).map((s,i)=>`<option value="${i}">${s}</option>`).join(""):`<option value="-1">系统默认音色</option>`;
+    const saved=lsGet("starryTtsVoice");
+    if(saved!==null&&voices[saved])sel.value=saved;else sel.value="0";
+    voice=voices[+sel.value]||null;
+    const r=lsGet("starryTtsRate");if(r){$("#rateSel").value=r;rate=+r;}
+  }
+  if(has){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,300);}
+  $("#voiceSel").addEventListener("change",e=>{voice=voices[+e.target.value]||null;lsSet("starryTtsVoice",e.target.value);
+    if(has){speechSynthesis.cancel();}toast("音色已切换："+($("#voiceSel").selectedOptions[0]?.textContent||"默认"));});
+  $("#rateSel").addEventListener("change",e=>{rate=+e.target.value;lsSet("starryTtsRate",e.target.value);});
+  function ui(g,state,frac){const box=document.querySelector(`.excerpt[data-gid="${g}"]`);if(!box)return;
+    box.querySelector(".tts-prog .txt").textContent=state;
+    box.querySelector(".fill").style.width=(frac*100).toFixed(1)+"%";}
+  function hl(g,i){$$(`.excerpt[data-gid="${g}"] .para`).forEach(p=>p.classList.toggle("reading",+p.dataset.i===i));}
+  function clearHl(g){$$(`.excerpt[data-gid="${g}"] .para`).forEach(p=>p.classList.remove("reading"));}
+  function paras(g){return[...document.querySelectorAll(`.excerpt[data-gid="${g}"] .para`)];}
+  function stopAll(msg){if(has)speechSynthesis.cancel();clearTimeout(watch);
+    if(group){const g=group;clearHl(g);ui(g,msg||"未开始",0);}
+    group=null;}
+  function speak(text,onend,retry,opts){opts=opts||{};
+    if(!has){toast("当前浏览器不支持朗读——微信等内置浏览器尤甚，建议用系统浏览器打开");onend&&onend(true);return;}
+    clearTimeout(watch);started=false;
+    const u=new SpeechSynthesisUtterance(text);u.rate=opts.rate||rate;u.lang=opts.lang||"zh-CN";
+    if(!retry)u.voice=(opts.voice!==undefined?opts.voice:voice);else u.voice=null;
+    u.onstart=()=>{started=true;clearTimeout(watch);};
+    u.onend=()=>{clearTimeout(watch);onend&&onend();};
+    u.onerror=()=>{clearTimeout(watch);onend&&onend();};
+    speechSynthesis.speak(u);
+    watch=setTimeout(()=>{if(!started){if(!retry){toast("所选音色无响应，已改用系统默认音色重试");speechSynthesis.cancel();speak(text,onend,true,opts);}
+      else{toast("朗读无声：当前浏览器可能不支持语音合成，建议换 Chrome / Edge");onend&&onend(true);}}},4000);
+  }
+  function playGroup(g,start=0){stopAll("未开始");
+    const ps=paras(g);if(!ps.length)return;
+    group=g;idx=start;
+    const n=ps.length;
+    function next(){if(!group||group!==g)return;
+      if(idx>=n){ui(g,"✓ 整组读完",1);clearHl(g);P.audioDone(g);
+        setTimeout(()=>{if(group===g){ui(g,"未开始",0);group=null;}},2500);return;}
+      hl(g,idx);ui(g,`第 ${idx+1} / ${n} 段 · 朗读中`,idx/n);
+      const text=ps[idx].textContent.replace(/^P\d+\s*/,"");
+      speak(text,()=>{if(!group||group!==g)return;
+        if(idx<n-1){ui(g,`第 ${idx+1} 段读完`,(idx+1)/n);}
+        idx++;setTimeout(next,350);});
+    }
+    next();
+  }
+  let enVoice=null;
+  function pickEnVoice(){if(!has)return null;const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    all.sort((a,b)=>(b.localService-a.localService)||(/google/i.test(a.name)-/google/i.test(b.name)));return all[0]||null;}
+  function speakEn(text,btn){if(!has){toast("当前浏览器不支持朗读——微信等内置浏览器尤甚，建议用系统浏览器打开");return;}
+    stopAll();enVoice=enVoice||pickEnVoice();
+    if(btn)$$(".term").forEach(t=>t.classList.remove("speaking"));
+    speak(text,()=>{},false,{lang:"en-US",voice:enVoice,rate:0.9});
+    if(btn){btn.classList.add("speaking");setTimeout(()=>btn.classList.remove("speaking"),2600);}}
+  document.addEventListener("click",e=>{
+    const tm=e.target.closest(".term");if(tm){P.term(tm);speakEn(tm.dataset.en,tm);return;}
+    const enb=e.target.closest(".en-play");if(enb){const box=enb.closest(".drill");const src=box&&box.querySelector(".en-src");if(src)speakEn(src.textContent);return;}
+    const play=e.target.closest(".tts-btn.play");if(play){playGroup(play.dataset.g,0);return;}
+    const st=e.target.closest(".tts-btn.stop");if(st){stopAll();toast("已停止");return;}
+    const pa=e.target.closest(".para");if(pa){playGroup(pa.dataset.g,+pa.dataset.i);return;}
+  });
+  if(!has){/*按钮仍在，点击时提示*/}
+  return{};
+})();
+$("#voicefab").addEventListener("click",()=>$("#voicepanel").classList.toggle("open"));
+$("#cabinfab").addEventListener("click",()=>{$("#cabin").classList.toggle("open");$("#voicepanel").classList.remove("open");});
+document.addEventListener("click",e=>{
+  if(!e.target.closest("#voicepanel,#voicefab"))$("#voicepanel").classList.remove("open");
+  if(!e.target.closest("#cabin,#cabinfab"))$("#cabin").classList.remove("open");
+});
+
+/* ================= 滚动显现 ================= */
+(function(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:0.1});
+$$(".reveal").forEach(el=>io.observe(el));})();
+
+</script>
+</body>
+</html>
